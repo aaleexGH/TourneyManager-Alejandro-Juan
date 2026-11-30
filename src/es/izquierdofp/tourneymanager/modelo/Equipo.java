@@ -8,7 +8,7 @@ import java.util.Objects;
 
 /**
  *
- * @author 2DAM
+ * @author Alejandro y Juan
  */
 public class Equipo {
     private int id;

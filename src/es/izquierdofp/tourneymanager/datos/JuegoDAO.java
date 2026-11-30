@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  *
- * @author 2DAM
+ * @author Alejandro y Juan
  */
 public class JuegoDAO {
     

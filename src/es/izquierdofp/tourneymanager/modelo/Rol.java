@@ -7,7 +7,7 @@ package es.izquierdofp.tourneymanager.modelo;
 import java.util.Objects;
 /**
  *
- * @author 2DAM
+ * @author Alejandro y Juan
  */
 public class Rol {
     private int id;

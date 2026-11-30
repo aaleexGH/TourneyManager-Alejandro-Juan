@@ -14,7 +14,7 @@ import java.time.LocalDate;
 
 /**
  *
- * @author 2DAM
+ * @author Alejandro y Juan
  */
 public class DatabaseManager {
 

@@ -6,7 +6,7 @@ package es.izquierdofp.tourneymanager.modelo;
 
 /**
  *
- * @author 2DAM
+ * @author Alejandro y Juan
  */
 public class Jugador {
     private int id;
