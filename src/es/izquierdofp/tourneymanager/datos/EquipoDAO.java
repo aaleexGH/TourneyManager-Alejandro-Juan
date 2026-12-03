@@ -32,9 +32,7 @@ public class EquipoDAO {
     public List<Equipo> listar() {
         List<Equipo> lista = new ArrayList<>();
         String sql = "SELECT id, nombre, ciudad, fundacion, logo FROM equipo ORDER BY nombre ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 lista.add(mapear(rs));
             }
@@ -48,10 +46,9 @@ public class EquipoDAO {
         List<Equipo> lista = new ArrayList<>();
         String filtro = "%" + (texto == null ? "" : texto.trim().toLowerCase()) + "%";
         String sql = "SELECT id, nombre, ciudad, fundacion, logo FROM equipo "
-                   + "WHERE LOWER(nombre) LIKE ? OR LOWER(ciudad) LIKE ? "
-                   + "ORDER BY nombre ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "WHERE LOWER(nombre) LIKE ? OR LOWER(ciudad) LIKE ? "
+                + "ORDER BY nombre ASC";
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, filtro);
             ps.setString(2, filtro);
             try (ResultSet rs = ps.executeQuery()) {
@@ -67,8 +64,7 @@ public class EquipoDAO {
 
     public Equipo obtener(int id) {
         String sql = "SELECT id, nombre, ciudad, fundacion, logo FROM equipo WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -88,8 +84,7 @@ public class EquipoDAO {
             return -1;
         }
         String sql = "INSERT INTO equipo (nombre, ciudad, fundacion, logo) VALUES (?, ?, ?, ?)";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, equipaso.getNombre().trim());
             ps.setString(2, equipaso.getCiudad().trim());
             ps.setInt(3, equipaso.getFundacion());
@@ -117,8 +112,7 @@ public class EquipoDAO {
             return false;
         }
         String sql = "UPDATE equipo SET nombre = ?, ciudad = ?, fundacion = ?, logo = ? WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, equipaso.getNombre().trim());
             ps.setString(2, equipaso.getCiudad().trim());
             ps.setInt(3, equipaso.getFundacion());
@@ -132,8 +126,7 @@ public class EquipoDAO {
 
     public boolean eliminar(int id) {
         String sql = "DELETE FROM equipo WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -143,9 +136,7 @@ public class EquipoDAO {
 
     public int contar() {
         String sql = "SELECT COUNT(*) FROM equipo";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
                 return rs.getInt(1);
             }

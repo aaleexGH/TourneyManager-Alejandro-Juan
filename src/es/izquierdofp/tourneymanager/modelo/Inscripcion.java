@@ -9,6 +9,7 @@ package es.izquierdofp.tourneymanager.modelo;
  * @author Alejandro y Juan
  */
 public class Inscripcion {
+
     private int id;
     private int equipoId;
     private int torneoId;
@@ -62,4 +63,3 @@ public class Inscripcion {
         this.posicion = posicion;
     }
 }
-

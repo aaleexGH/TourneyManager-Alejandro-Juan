@@ -11,6 +11,7 @@ import java.util.Objects;
  * @author Alejandro y Juan
  */
 public class Equipo {
+
     private int id;
     private String nombre;
     private String ciudad;
@@ -82,8 +83,12 @@ public class Equipo {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Equipo equipo = (Equipo) o;
         return id == equipo.id;
     }
@@ -93,4 +98,3 @@ public class Equipo {
         return Objects.hash(id);
     }
 }
-

@@ -5,11 +5,13 @@
 package es.izquierdofp.tourneymanager.modelo;
 
 import java.util.Objects;
+
 /**
  *
  * @author Alejandro y Juan
  */
 public class Rol {
+
     private int id;
     private String nombre;
 
@@ -48,8 +50,12 @@ public class Rol {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Rol rol = (Rol) o;
         return id == rol.id;
     }
@@ -59,4 +65,3 @@ public class Rol {
         return Objects.hash(id);
     }
 }
-

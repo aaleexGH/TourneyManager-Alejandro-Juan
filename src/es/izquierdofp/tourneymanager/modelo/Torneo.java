@@ -5,15 +5,17 @@
 package es.izquierdofp.tourneymanager.modelo;
 
 import java.util.Objects;
+
 /**
  *
  * @author Alejandro y Juan
  */
 public class Torneo {
+
     private int id;
     private String nombre;
     private int juegoId;
-    private String fecha;  
+    private String fecha;
     private double premio;
     private boolean online;
 
@@ -92,8 +94,12 @@ public class Torneo {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Torneo torneo = (Torneo) o;
         return id == torneo.id;
     }
@@ -103,4 +109,3 @@ public class Torneo {
         return Objects.hash(id);
     }
 }
-

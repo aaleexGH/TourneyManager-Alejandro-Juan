@@ -12,12 +12,11 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  *
  * @author Alejandro y Juan
  */
-
-
 public class TorneoDAO {
 
     private Torneo mapear(ResultSet rs) throws SQLException {
@@ -34,9 +33,7 @@ public class TorneoDAO {
     public List<Torneo> listar() {
         List<Torneo> lista = new ArrayList<>();
         String sql = "SELECT id, nombre, juego_id, fecha, premio, online FROM torneo ORDER BY fecha ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 lista.add(mapear(rs));
             }
@@ -55,9 +52,8 @@ public class TorneoDAO {
             filtro = "%" + texto.trim().toLowerCase() + "%";
         }
         String sql = "SELECT id, nombre, juego_id, fecha, premio, online FROM torneo "
-                   + "WHERE LOWER(nombre) LIKE ? ORDER BY fecha ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "WHERE LOWER(nombre) LIKE ? ORDER BY fecha ASC";
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, filtro);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -72,8 +68,7 @@ public class TorneoDAO {
 
     public Torneo obtener(int id) {
         String sql = "SELECT id, nombre, juego_id, fecha, premio, online FROM torneo WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -93,8 +88,7 @@ public class TorneoDAO {
             return -1;
         }
         String sql = "INSERT INTO torneo (nombre, juego_id, fecha, premio, online) VALUES (?, ?, ?, ?, ?)";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, torneo.getNombre().trim());
             ps.setInt(2, torneo.getJuegoId());
             ps.setString(3, torneo.getFecha().trim());
@@ -123,8 +117,7 @@ public class TorneoDAO {
             return false;
         }
         String sql = "UPDATE torneo SET nombre = ?, juego_id = ?, fecha = ?, premio = ?, online = ? WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, torneo.getNombre().trim());
             ps.setInt(2, torneo.getJuegoId());
             ps.setString(3, torneo.getFecha().trim());
@@ -139,8 +132,7 @@ public class TorneoDAO {
 
     public boolean eliminar(int id) {
         String sql = "DELETE FROM torneo WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -150,9 +142,7 @@ public class TorneoDAO {
 
     public int contar() {
         String sql = "SELECT COUNT(*) FROM torneo";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
                 return rs.getInt(1);
             }

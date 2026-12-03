@@ -9,6 +9,7 @@ package es.izquierdofp.tourneymanager.modelo;
  * @author Alejandro y Juan
  */
 public class Jugador {
+
     private int id;
     private int equipoId;
     private int rolId;

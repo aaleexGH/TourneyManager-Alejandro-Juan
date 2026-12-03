@@ -34,10 +34,8 @@ public class InscripcionDAO {
     public List<Inscripcion> listar() {
         List<Inscripcion> lista = new ArrayList<>();
         String sql = "SELECT id, equipo_id, torneo_id, posicion FROM inscripcion "
-                   + "ORDER BY torneo_id ASC, CASE WHEN posicion IS NULL THEN 1 ELSE 0 END, posicion ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                + "ORDER BY torneo_id ASC, CASE WHEN posicion IS NULL THEN 1 ELSE 0 END, posicion ASC";
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 lista.add(mapear(rs));
             }
@@ -54,10 +52,9 @@ public class InscripcionDAO {
     public List<Inscripcion> listarPorEquipo(int equipoId) {
         List<Inscripcion> lista = new ArrayList<>();
         String sql = "SELECT id, equipo_id, torneo_id, posicion FROM inscripcion "
-                   + "WHERE equipo_id = ? "
-                   + "ORDER BY torneo_id ASC, CASE WHEN posicion IS NULL THEN 1 ELSE 0 END, posicion ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "WHERE equipo_id = ? "
+                + "ORDER BY torneo_id ASC, CASE WHEN posicion IS NULL THEN 1 ELSE 0 END, posicion ASC";
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, equipoId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -73,10 +70,9 @@ public class InscripcionDAO {
     public List<Inscripcion> listarPorTorneo(int torneoId) {
         List<Inscripcion> lista = new ArrayList<>();
         String sql = "SELECT id, equipo_id, torneo_id, posicion FROM inscripcion "
-                   + "WHERE torneo_id = ? "
-                   + "ORDER BY CASE WHEN posicion IS NULL THEN 1 ELSE 0 END, posicion ASC, id ASC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "WHERE torneo_id = ? "
+                + "ORDER BY CASE WHEN posicion IS NULL THEN 1 ELSE 0 END, posicion ASC, id ASC";
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, torneoId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -91,8 +87,7 @@ public class InscripcionDAO {
 
     public Inscripcion obtener(int id) {
         String sql = "SELECT id, equipo_id, torneo_id, posicion FROM inscripcion WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -135,15 +130,19 @@ public class InscripcionDAO {
     }
 
     public int insertar(Inscripcion inscripcion) {
-        if (inscripcion == null) return -1;
-        if (inscripcion.getPosicion() != null && inscripcion.getPosicion() < 1) return -1;
+        if (inscripcion == null) {
+            return -1;
+        }
+        if (inscripcion.getPosicion() != null && inscripcion.getPosicion() < 1) {
+            return -1;
+        }
 
         try (Connection conn = DatabaseManager.getConnection()) {
-            
+
             if (contarEquiposEnTorneo(conn, inscripcion.getTorneoId(), -1) >= 16) {
                 return -1;
             }
-            
+
             if (inscripcion.getPosicion() != null && existePosicionEnTorneo(conn, inscripcion.getTorneoId(), inscripcion.getPosicion(), -1)) {
                 return -1;
             }
@@ -175,15 +174,19 @@ public class InscripcionDAO {
     }
 
     public boolean actualizar(Inscripcion inscripcion) {
-        if (inscripcion == null) return false;
-        if (inscripcion.getPosicion() != null && inscripcion.getPosicion() < 1) return false;
+        if (inscripcion == null) {
+            return false;
+        }
+        if (inscripcion.getPosicion() != null && inscripcion.getPosicion() < 1) {
+            return false;
+        }
 
         try (Connection conn = DatabaseManager.getConnection()) {
-            
+
             if (contarEquiposEnTorneo(conn, inscripcion.getTorneoId(), inscripcion.getId()) >= 16) {
                 return false;
             }
-            
+
             if (inscripcion.getPosicion() != null && existePosicionEnTorneo(conn, inscripcion.getTorneoId(), inscripcion.getPosicion(), inscripcion.getId())) {
                 return false;
             }
@@ -207,8 +210,7 @@ public class InscripcionDAO {
 
     public boolean eliminar(int id) {
         String sql = "DELETE FROM inscripcion WHERE id = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -218,9 +220,7 @@ public class InscripcionDAO {
 
     public int contar() {
         String sql = "SELECT COUNT(*) FROM inscripcion";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
                 return rs.getInt(1);
             }

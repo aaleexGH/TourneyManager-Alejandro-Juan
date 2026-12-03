@@ -44,11 +44,10 @@ public class DatabaseManager {
     }
 
     public static void inicializar() {
-        try (Connection conn = getConnection();
-             Statement st = conn.createStatement()) {
+        try (Connection conn = getConnection(); Statement st = conn.createStatement()) {
 
             st.execute("PRAGMA foreign_keys = ON;");
-            
+
             // TABLAS
             st.execute("""
                 CREATE TABLE IF NOT EXISTS juego (
@@ -217,4 +216,3 @@ public class DatabaseManager {
         """);
     }
 }
-
