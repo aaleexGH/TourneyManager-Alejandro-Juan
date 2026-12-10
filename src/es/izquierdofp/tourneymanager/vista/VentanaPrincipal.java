@@ -28,6 +28,25 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        tabbedPanePrincipal = new javax.swing.JTabbedPane();
+        panelTabEquipos = new javax.swing.JPanel();
+        panelBusquedaEquipos = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtBuscarEquipos = new javax.swing.JTextField();
+        btnNuevoEquipo = new javax.swing.JButton();
+        btnEditarEquipo = new javax.swing.JButton();
+        btnEliminarEquipo = new javax.swing.JButton();
+        splitEquipos = new javax.swing.JSplitPane();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaEquipos = new javax.swing.JTable();
+        panelDetalleJugadores = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tablaJugadores = new javax.swing.JTable();
+        panelBotonesJugadores = new javax.swing.JPanel();
+        lblEquipoSeleccionado = new javax.swing.JLabel();
+        btnAnadirJugador = new javax.swing.JButton();
+        btnEditarJugador = new javax.swing.JButton();
+        btnQuitarJugador = new javax.swing.JButton();
         Menu = new javax.swing.JMenuBar();
         mnArchivo = new javax.swing.JMenu();
         submnExportarCSV = new javax.swing.JMenu();
@@ -46,6 +65,85 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TourneyManager - Aragón eSports Clu");
+
+        panelTabEquipos.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setText("Buscar equipo:");
+        panelBusquedaEquipos.add(jLabel1);
+
+        txtBuscarEquipos.setColumns(20);
+        panelBusquedaEquipos.add(txtBuscarEquipos);
+
+        btnNuevoEquipo.setText("Nuevo");
+        panelBusquedaEquipos.add(btnNuevoEquipo);
+
+        btnEditarEquipo.setText("Editar");
+        panelBusquedaEquipos.add(btnEditarEquipo);
+
+        btnEliminarEquipo.setText("Eliminar");
+        panelBusquedaEquipos.add(btnEliminarEquipo);
+
+        panelTabEquipos.add(panelBusquedaEquipos, java.awt.BorderLayout.PAGE_START);
+
+        splitEquipos.setDividerLocation(230);
+        splitEquipos.setDividerSize(8);
+        splitEquipos.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
+        splitEquipos.setResizeWeight(0.5);
+
+        tablaEquipos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tablaEquipos);
+
+        splitEquipos.setLeftComponent(jScrollPane1);
+
+        panelDetalleJugadores.setBorder(javax.swing.BorderFactory.createTitledBorder("Plantilla de Jugadores del Equipo Seleccionado"));
+        panelDetalleJugadores.setLayout(new java.awt.BorderLayout());
+
+        tablaJugadores.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(tablaJugadores);
+
+        panelDetalleJugadores.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+
+        lblEquipoSeleccionado.setText("Ningún equipo seleccionado");
+        panelBotonesJugadores.add(lblEquipoSeleccionado);
+
+        btnAnadirJugador.setText("Añadir Jugador");
+        panelBotonesJugadores.add(btnAnadirJugador);
+
+        btnEditarJugador.setText("Editar Jugador");
+        panelBotonesJugadores.add(btnEditarJugador);
+
+        btnQuitarJugador.setText("Quitar Jugador");
+        panelBotonesJugadores.add(btnQuitarJugador);
+
+        panelDetalleJugadores.add(panelBotonesJugadores, java.awt.BorderLayout.PAGE_END);
+
+        splitEquipos.setRightComponent(panelDetalleJugadores);
+
+        panelTabEquipos.add(splitEquipos, java.awt.BorderLayout.CENTER);
+
+        tabbedPanePrincipal.addTab("Equipos", panelTabEquipos);
+
+        getContentPane().add(tabbedPanePrincipal, java.awt.BorderLayout.CENTER);
 
         mnArchivo.setText("Archivo");
 
@@ -125,10 +223,25 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuBar Menu;
+    private javax.swing.JButton btnAnadirJugador;
+    private javax.swing.JButton btnEditarEquipo;
+    private javax.swing.JButton btnEditarJugador;
+    private javax.swing.JButton btnEliminarEquipo;
+    private javax.swing.JButton btnNuevoEquipo;
+    private javax.swing.JButton btnQuitarJugador;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblEquipoSeleccionado;
     private javax.swing.JMenu mnArchivo;
     private javax.swing.JMenu mnAyuda;
     private javax.swing.JMenu mnEdicion;
     private javax.swing.JMenu mnVer;
+    private javax.swing.JPanel panelBotonesJugadores;
+    private javax.swing.JPanel panelBusquedaEquipos;
+    private javax.swing.JPanel panelDetalleJugadores;
+    private javax.swing.JPanel panelTabEquipos;
+    private javax.swing.JSplitPane splitEquipos;
     private javax.swing.JMenu submnAcercaDe;
     private javax.swing.JMenu submnCatalogos;
     private javax.swing.JMenu submnClasificacion;
@@ -139,5 +252,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu submnSalir;
     private javax.swing.JMenu submnTemaClaro;
     private javax.swing.JMenu submnTemaOscuro;
+    private javax.swing.JTabbedPane tabbedPanePrincipal;
+    private javax.swing.JTable tablaEquipos;
+    private javax.swing.JTable tablaJugadores;
+    private javax.swing.JTextField txtBuscarEquipos;
     // End of variables declaration//GEN-END:variables
 }
