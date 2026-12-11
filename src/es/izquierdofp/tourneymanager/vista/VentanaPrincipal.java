@@ -79,10 +79,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         itemCatalogos = new javax.swing.JMenuItem();
         itemClasificacion = new javax.swing.JMenuItem();
         mnVer = new javax.swing.JMenu();
-        submnTemaClaro = new javax.swing.JMenu();
-        submnTemaOscuro = new javax.swing.JMenu();
+        itemTemaClaro = new javax.swing.JMenuItem();
+        itemTemaOscuro = new javax.swing.JMenuItem();
         mnAyuda = new javax.swing.JMenu();
-        submnAcercaDe = new javax.swing.JMenu();
+        itemAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TourneyManager - Aragón eSports Clu");
@@ -253,6 +253,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         itemExportarCSV.setText("Exportar a CSV");
         mnArchivo.add(itemExportarCSV);
 
+        itemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         itemSalir.setText("Salir");
         mnArchivo.add(itemSalir);
 
@@ -260,12 +261,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mnEdicion.setText("Edición");
 
+        itemNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         itemNuevo.setText("Nuevo");
         mnEdicion.add(itemNuevo);
 
+        itemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, 0));
         itemEditar.setText("Editar");
         mnEdicion.add(itemEditar);
 
+        itemEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
         itemEliminar.setText("Eliminar");
         mnEdicion.add(itemEliminar);
 
@@ -279,18 +283,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mnVer.setText("Ver");
 
-        submnTemaClaro.setText("Tema Claro");
-        mnVer.add(submnTemaClaro);
+        itemTemaClaro.setText("Tema Claro");
+        mnVer.add(itemTemaClaro);
 
-        submnTemaOscuro.setText("Tema Oscuro");
-        mnVer.add(submnTemaOscuro);
+        itemTemaOscuro.setText("Tema Oscuro");
+        mnVer.add(itemTemaOscuro);
 
         Menu.add(mnVer);
 
         mnAyuda.setText("Ayuda");
 
-        submnAcercaDe.setText("Acerca de");
-        mnAyuda.add(submnAcercaDe);
+        itemAcercaDe.setText("Acerca De");
+        mnAyuda.add(itemAcercaDe);
 
         Menu.add(mnAyuda);
 
@@ -340,6 +344,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnQuitarJugador;
     private javax.swing.JButton btnRankingGlobal;
     private javax.swing.JButton btnVerClasificacion;
+    private javax.swing.JMenuItem itemAcercaDe;
     private javax.swing.JMenuItem itemCatalogos;
     private javax.swing.JMenuItem itemClasificacion;
     private javax.swing.JMenuItem itemEditar;
@@ -347,6 +352,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem itemExportarCSV;
     private javax.swing.JMenuItem itemNuevo;
     private javax.swing.JMenuItem itemSalir;
+    private javax.swing.JMenuItem itemTemaClaro;
+    private javax.swing.JMenuItem itemTemaOscuro;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
@@ -370,9 +377,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelTabInscripciones;
     private javax.swing.JPanel panelTabTorneos;
     private javax.swing.JSplitPane splitEquipos;
-    private javax.swing.JMenu submnAcercaDe;
-    private javax.swing.JMenu submnTemaClaro;
-    private javax.swing.JMenu submnTemaOscuro;
     private javax.swing.JTabbedPane tabbedPanePrincipal;
     private javax.swing.JTable tablaEquipos;
     private javax.swing.JTable tablaInscripciones;
