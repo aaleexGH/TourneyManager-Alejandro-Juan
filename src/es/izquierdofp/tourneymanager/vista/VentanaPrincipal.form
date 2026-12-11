@@ -9,16 +9,16 @@
             <Property name="text" type="java.lang.String" value="Archivo"/>
           </Properties>
           <SubComponents>
-            <Menu class="javax.swing.JMenu" name="submnExportarCSV">
+            <MenuItem class="javax.swing.JMenuItem" name="itemExportarCSV">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Exportar a CSV"/>
               </Properties>
-            </Menu>
-            <Menu class="javax.swing.JMenu" name="submnSalir">
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="itemSalir">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Salir"/>
               </Properties>
-            </Menu>
+            </MenuItem>
           </SubComponents>
         </Menu>
         <Menu class="javax.swing.JMenu" name="mnEdicion">
@@ -26,31 +26,31 @@
             <Property name="text" type="java.lang.String" value="Edici&#xf3;n"/>
           </Properties>
           <SubComponents>
-            <Menu class="javax.swing.JMenu" name="submnNuevo">
+            <MenuItem class="javax.swing.JMenuItem" name="itemNuevo">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Nuevo"/>
               </Properties>
-            </Menu>
-            <Menu class="javax.swing.JMenu" name="submnEditar">
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="itemEditar">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Editar"/>
               </Properties>
-            </Menu>
-            <Menu class="javax.swing.JMenu" name="submnEliminar">
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="itemEliminar">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Eliminar"/>
               </Properties>
-            </Menu>
-            <Menu class="javax.swing.JMenu" name="submnCatalogos">
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="itemCatalogos">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Cat&#xe1;logos"/>
+                <Property name="text" type="java.lang.String" value="Catalogos"/>
               </Properties>
-            </Menu>
-            <Menu class="javax.swing.JMenu" name="submnClasificacion">
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="itemClasificacion">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Clasificaci&#xf3;n"/>
+                <Property name="text" type="java.lang.String" value="Clasificacion"/>
               </Properties>
-            </Menu>
+            </MenuItem>
           </SubComponents>
         </Menu>
         <Menu class="javax.swing.JMenu" name="mnVer">

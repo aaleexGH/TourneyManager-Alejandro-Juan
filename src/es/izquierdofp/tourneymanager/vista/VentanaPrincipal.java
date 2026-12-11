@@ -70,14 +70,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblReloj = new javax.swing.JLabel();
         Menu = new javax.swing.JMenuBar();
         mnArchivo = new javax.swing.JMenu();
-        submnExportarCSV = new javax.swing.JMenu();
-        submnSalir = new javax.swing.JMenu();
+        itemExportarCSV = new javax.swing.JMenuItem();
+        itemSalir = new javax.swing.JMenuItem();
         mnEdicion = new javax.swing.JMenu();
-        submnNuevo = new javax.swing.JMenu();
-        submnEditar = new javax.swing.JMenu();
-        submnEliminar = new javax.swing.JMenu();
-        submnCatalogos = new javax.swing.JMenu();
-        submnClasificacion = new javax.swing.JMenu();
+        itemNuevo = new javax.swing.JMenuItem();
+        itemEditar = new javax.swing.JMenuItem();
+        itemEliminar = new javax.swing.JMenuItem();
+        itemCatalogos = new javax.swing.JMenuItem();
+        itemClasificacion = new javax.swing.JMenuItem();
         mnVer = new javax.swing.JMenu();
         submnTemaClaro = new javax.swing.JMenu();
         submnTemaOscuro = new javax.swing.JMenu();
@@ -250,30 +250,30 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mnArchivo.setText("Archivo");
 
-        submnExportarCSV.setText("Exportar a CSV");
-        mnArchivo.add(submnExportarCSV);
+        itemExportarCSV.setText("Exportar a CSV");
+        mnArchivo.add(itemExportarCSV);
 
-        submnSalir.setText("Salir");
-        mnArchivo.add(submnSalir);
+        itemSalir.setText("Salir");
+        mnArchivo.add(itemSalir);
 
         Menu.add(mnArchivo);
 
         mnEdicion.setText("Edición");
 
-        submnNuevo.setText("Nuevo");
-        mnEdicion.add(submnNuevo);
+        itemNuevo.setText("Nuevo");
+        mnEdicion.add(itemNuevo);
 
-        submnEditar.setText("Editar");
-        mnEdicion.add(submnEditar);
+        itemEditar.setText("Editar");
+        mnEdicion.add(itemEditar);
 
-        submnEliminar.setText("Eliminar");
-        mnEdicion.add(submnEliminar);
+        itemEliminar.setText("Eliminar");
+        mnEdicion.add(itemEliminar);
 
-        submnCatalogos.setText("Catálogos");
-        mnEdicion.add(submnCatalogos);
+        itemCatalogos.setText("Catalogos");
+        mnEdicion.add(itemCatalogos);
 
-        submnClasificacion.setText("Clasificación");
-        mnEdicion.add(submnClasificacion);
+        itemClasificacion.setText("Clasificacion");
+        mnEdicion.add(itemClasificacion);
 
         Menu.add(mnEdicion);
 
@@ -340,6 +340,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnQuitarJugador;
     private javax.swing.JButton btnRankingGlobal;
     private javax.swing.JButton btnVerClasificacion;
+    private javax.swing.JMenuItem itemCatalogos;
+    private javax.swing.JMenuItem itemClasificacion;
+    private javax.swing.JMenuItem itemEditar;
+    private javax.swing.JMenuItem itemEliminar;
+    private javax.swing.JMenuItem itemExportarCSV;
+    private javax.swing.JMenuItem itemNuevo;
+    private javax.swing.JMenuItem itemSalir;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
@@ -364,13 +371,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelTabTorneos;
     private javax.swing.JSplitPane splitEquipos;
     private javax.swing.JMenu submnAcercaDe;
-    private javax.swing.JMenu submnCatalogos;
-    private javax.swing.JMenu submnClasificacion;
-    private javax.swing.JMenu submnEditar;
-    private javax.swing.JMenu submnEliminar;
-    private javax.swing.JMenu submnExportarCSV;
-    private javax.swing.JMenu submnNuevo;
-    private javax.swing.JMenu submnSalir;
     private javax.swing.JMenu submnTemaClaro;
     private javax.swing.JMenu submnTemaOscuro;
     private javax.swing.JTabbedPane tabbedPanePrincipal;
