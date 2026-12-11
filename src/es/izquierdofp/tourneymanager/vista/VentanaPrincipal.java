@@ -58,6 +58,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jScrollPane3 = new javax.swing.JScrollPane();
         tablaTorneos = new javax.swing.JTable();
         panelTabInscripciones = new javax.swing.JPanel();
+        panelBotonesInscripciones = new javax.swing.JPanel();
+        btnNuevaInscripcion = new javax.swing.JButton();
+        btnEditarInscripcion = new javax.swing.JButton();
+        btnEliminarInscripcion = new javax.swing.JButton();
+        btnRankingGlobal = new javax.swing.JButton();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tablaInscripciones = new javax.swing.JTable();
+        panelBarraEstado = new javax.swing.JPanel();
+        lblEstadisticas = new javax.swing.JLabel();
+        lblReloj = new javax.swing.JLabel();
         Menu = new javax.swing.JMenuBar();
         mnArchivo = new javax.swing.JMenu();
         submnExportarCSV = new javax.swing.JMenu();
@@ -194,9 +204,49 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tabbedPanePrincipal.addTab("Torneos", panelTabTorneos);
 
         panelTabInscripciones.setLayout(new java.awt.BorderLayout());
+
+        btnNuevaInscripcion.setText("Inscribir Equipo en Torneo");
+        panelBotonesInscripciones.add(btnNuevaInscripcion);
+
+        btnEditarInscripcion.setText("Editar Posición / Inscripción");
+        panelBotonesInscripciones.add(btnEditarInscripcion);
+
+        btnEliminarInscripcion.setText("Eliminar Inscripción");
+        panelBotonesInscripciones.add(btnEliminarInscripcion);
+
+        btnRankingGlobal.setText("Ranking Global");
+        panelBotonesInscripciones.add(btnRankingGlobal);
+
+        panelTabInscripciones.add(panelBotonesInscripciones, java.awt.BorderLayout.NORTH);
+
+        tablaInscripciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane4.setViewportView(tablaInscripciones);
+
+        panelTabInscripciones.add(jScrollPane4, java.awt.BorderLayout.CENTER);
+
         tabbedPanePrincipal.addTab("Inscripciones", panelTabInscripciones);
 
         getContentPane().add(tabbedPanePrincipal, java.awt.BorderLayout.CENTER);
+
+        panelBarraEstado.setLayout(new java.awt.BorderLayout());
+
+        lblEstadisticas.setText("Equipos: 0 | Torneos: 0 | Inscripciones: 0");
+        panelBarraEstado.add(lblEstadisticas, java.awt.BorderLayout.WEST);
+
+        lblReloj.setText("00:00:00");
+        panelBarraEstado.add(lblReloj, java.awt.BorderLayout.EAST);
+
+        getContentPane().add(panelBarraEstado, java.awt.BorderLayout.SOUTH);
 
         mnArchivo.setText("Archivo");
 
@@ -278,24 +328,33 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuBar Menu;
     private javax.swing.JButton btnAnadirJugador;
     private javax.swing.JButton btnEditarEquipo;
+    private javax.swing.JButton btnEditarInscripcion;
     private javax.swing.JButton btnEditarJugador;
     private javax.swing.JButton btnEditarTorneo;
     private javax.swing.JButton btnEliminarEquipo;
+    private javax.swing.JButton btnEliminarInscripcion;
     private javax.swing.JButton btnEliminarTorneo;
+    private javax.swing.JButton btnNuevaInscripcion;
     private javax.swing.JButton btnNuevoEquipo;
     private javax.swing.JButton btnNuevoTorneo;
     private javax.swing.JButton btnQuitarJugador;
+    private javax.swing.JButton btnRankingGlobal;
     private javax.swing.JButton btnVerClasificacion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JLabel lblBuscarTorneo;
     private javax.swing.JLabel lblEquipoSeleccionado;
+    private javax.swing.JLabel lblEstadisticas;
+    private javax.swing.JLabel lblReloj;
     private javax.swing.JMenu mnArchivo;
     private javax.swing.JMenu mnAyuda;
     private javax.swing.JMenu mnEdicion;
     private javax.swing.JMenu mnVer;
+    private javax.swing.JPanel panelBarraEstado;
+    private javax.swing.JPanel panelBotonesInscripciones;
     private javax.swing.JPanel panelBotonesJugadores;
     private javax.swing.JPanel panelBusquedaEquipos;
     private javax.swing.JPanel panelBusquedaTorneos;
@@ -316,6 +375,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu submnTemaOscuro;
     private javax.swing.JTabbedPane tabbedPanePrincipal;
     private javax.swing.JTable tablaEquipos;
+    private javax.swing.JTable tablaInscripciones;
     private javax.swing.JTable tablaJugadores;
     private javax.swing.JTable tablaTorneos;
     private javax.swing.JTextField txtBuscarEquipos;
