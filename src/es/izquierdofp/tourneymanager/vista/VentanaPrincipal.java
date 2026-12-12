@@ -46,7 +46,37 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        configurarTablasYModelos();
         setLocationRelativeTo(null);
+    }
+
+    private void configurarTablasYModelos() {
+        tablaEquipos.setModel(modeloEquipos);
+        tablaJugadores.setModel(modeloJugadores);
+        tablaTorneos.setModel(modeloTorneos);
+        tablaInscripciones.setModel(modeloInscripciones);
+
+        sorterEquipos = new javax.swing.table.TableRowSorter<>(modeloEquipos);
+        tablaEquipos.setRowSorter(sorterEquipos);
+
+        sorterJugadores = new javax.swing.table.TableRowSorter<>(modeloJugadores);
+        tablaJugadores.setRowSorter(sorterJugadores);
+
+        sorterTorneos = new javax.swing.table.TableRowSorter<>(modeloTorneos);
+        tablaTorneos.setRowSorter(sorterTorneos);
+
+        sorterInscripciones = new javax.swing.table.TableRowSorter<>(modeloInscripciones);
+        tablaInscripciones.setRowSorter(sorterInscripciones);
+
+        TorneoFechaRenderer rendererFechas = new TorneoFechaRenderer();
+        for (int i = 0; i < tablaTorneos.getColumnCount(); i++) {
+            tablaTorneos.getColumnModel().getColumn(i).setCellRenderer(rendererFechas);
+        }
+        
+        InscripcionMedallaRenderer rendererMedallas = new InscripcionMedallaRenderer();
+        for (int i = 0; i < tablaInscripciones.getColumnCount(); i++) {
+            tablaInscripciones.getColumnModel().getColumn(i).setCellRenderer(rendererMedallas);
+        }
     }
 
     /**
