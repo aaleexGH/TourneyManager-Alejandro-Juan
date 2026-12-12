@@ -4,19 +4,49 @@
  */
 package es.izquierdofp.tourneymanager.vista;
 
+import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.datos.EquipoDAO;
+import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
+import es.izquierdofp.tourneymanager.datos.JugadorDAO;
+import es.izquierdofp.tourneymanager.datos.EstadisticasDAO;
+
 /**
  *
- * @author 2DAM
+ * @author Alejandro y Juan
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
+
+    private final JuegoDAO juegoDAO = new JuegoDAO();
+    private final RolDAO rolDAO = new RolDAO();
+    private final EquipoDAO equipoDAO = new EquipoDAO();
+    private final TorneoDAO torneoDAO = new TorneoDAO();
+    private final InscripcionDAO inscripcionDAO = new InscripcionDAO();
+    private final JugadorDAO jugadorDAO = new JugadorDAO();
+    private final EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
+
+    private final EquiposTableModel modeloEquipos = new EquiposTableModel();
+    private final JugadoresTableModel modeloJugadores = new JugadoresTableModel();
+    private final TorneosTableModel modeloTorneos = new TorneosTableModel();
+    private final InscripcionesTableModel modeloInscripciones = new InscripcionesTableModel();
+
+    private javax.swing.table.TableRowSorter<EquiposTableModel> sorterEquipos;
+    private javax.swing.table.TableRowSorter<TorneosTableModel> sorterTorneos;
+    private javax.swing.table.TableRowSorter<InscripcionesTableModel> sorterInscripciones;
+    private javax.swing.table.TableRowSorter<JugadoresTableModel> sorterJugadores;
+
+    private javax.swing.JPopupMenu popupContextual;
+    private javax.swing.Timer timerBarraEstado;
 
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
